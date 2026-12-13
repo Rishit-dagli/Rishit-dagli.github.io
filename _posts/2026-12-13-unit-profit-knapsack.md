@@ -218,20 +218,8 @@ $$
 
 Even when we know $n$, the best fraction of the optimum we can always pack in expectation is of order $1/\log(n+1)$. We still have a gap in the coefficient of $\log_2 n$ in the competitive ratio. Our lower bound gives $1/3$ and our algorithm gives $1$.
 
-## Diary of interactions (in short)
+## Diary of interactions
 {: #diary-of-interactions}
-
-### For multi-pass online bipartite matching
-
-- We asked LLMs to help us write a precise model of $k$-pass algorithms. We settled on a model in which only a bounded summary is carried between passes.
-- An LLM pointed out that unlimited memory between passes turns the question into the advice complexity of online matching. We checked this reduction ourselves and saw that the general question is open.
-- We moved to labels that the last pass uses as a ranking. With LLM agents we tested candidate rules by exhaustive search on small instances before trying to prove anything.
-- We asked separate agents to check each proof. The checks found gaps in wording, and while rereading the baseline we found a false identity in one step of a published proof.
-- In the history model, ChatGPT gave the counting rule and adversaries for two and three passes. It also proposed a finite LP characterization and later withdrew it. Claude guessed $2/3$ for three passes, which contradicts the guarantee of the counting rule. We checked the counting rule and the adversaries ourselves before using them.
-- We could not show that our four-pass rule was optimal and decided to change problems.
-{: style="padding-inline-start: 1.5em; break-inside: avoid;"}
-
-### For online unit-profit knapsack
 
 - We started with the lower bound using two halves, four quarters, eight eighths, and so on.
 - We asked an LLM if anyone had done this already. It found a good starting point in the proof of&nbsp;[[BFLN01]](#fn:bfln01).
