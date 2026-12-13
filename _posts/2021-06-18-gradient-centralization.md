@@ -4,6 +4,7 @@ date: 2021-06-18
 redirect_from:
   - /2021/06/18/gradient-centralization.html
 excerpt: "Gradient Centralization transforms DNN training performance by bringing gradients to zero mean, this helps with training stability and performance."
+image: /assets/og/gradient-centralization.png
 canonical_url: https://keras.io/examples/vision/gradient_centralization/
 math: false
 tags: [optimization, machine-learning, learning-algorithms, training, code-implementation]

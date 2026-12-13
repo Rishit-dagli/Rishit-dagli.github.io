@@ -4,7 +4,7 @@ email:
 url: https://rishit-dagli.github.io
 twitter:
   username: rishit_dagli
-  card: summary
+  card: summary_large_image
 description: I write about Machine Learning.
 # social links
 twitter_username: rishit_dagli # DO NOT include the @ character, or else the build will fail!
