@@ -223,7 +223,7 @@ Even when we know $n$, the best fraction of the optimum we can always pack in ex
 {: #diary-of-interactions}
 
 - We started with the lower bound using two halves, four quarters, eight eighths, and so on.
-- We asked an LLM if anyone had done this already. It found a good starting point in the proof of&nbsp;[[BFLN01]](#fn:bfln01).
+- We asked an LLM if anyone had done this already. It found a good starting point in the proof of Boyar et al.[^bfln01]
 - We went back to their proof to see where knowing $n$ mattered. In their construction the number of items would tell us which block came last. That is why we put size-one items at the end of ours.
 - We wanted to check that the adversary never sees the coin tosses. We wrote down the expected count from each block first and then picked the bad input from those numbers.
 - For the algorithm the LLM suggested guessing how many items to pack.
