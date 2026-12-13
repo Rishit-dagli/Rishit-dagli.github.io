@@ -6,3 +6,4 @@ Gemfile.lock
 __pycache__/
 .bundle/
 vendor/
+_tools/node_modules/

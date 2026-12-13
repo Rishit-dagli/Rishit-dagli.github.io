@@ -1,0 +1,167 @@
+/* Shared by the downloadable edition and the browser's Print command. */
+@page {
+  size: A4;
+  margin: 17mm 20mm 20mm;
+
+  @bottom-left {
+    content: "Low-Rank Opinions";
+    font: 9pt "Linux Biolinum", sans-serif;
+    color: #595f72;
+  }
+
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 9pt "Linux Biolinum", sans-serif;
+    color: #595f72;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --font-size-base: 11.5pt;
+  --font-size-h1: 1.55rem;
+  --font-size-h2: 1.4rem;
+  --font-size-h3: 1.18rem;
+  --font-size-h4: 1.08rem;
+  --text-primary: #11162a;
+  --text-secondary: #3f4658;
+  --bg-primary: white;
+  --bg-secondary: white;
+  --accent-primary: #153f78;
+  --border-color: #ccd1dc;
+  --theorem-border: #788598;
+  --code-bg: #f4f6f9;
+  print-color-adjust: exact;
+}
+
+.skip-link, .site-header, .sidebar-toc, .collapsible-toc, .post-download,
+#comments, .post-tags, .post-navigation, .sidenote, .copy-code,
+.post-content img.k-inline-icon, :root .dark-only,
+div:has(> #clothCanvas) ~ div {
+  display: none !important;
+}
+
+.print-link { display: inline; }
+
+:root .light-only, .print-author, .post-content .footnotes {
+  display: block !important;
+}
+
+body, .page-content, .wrapper, .post-article {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  overflow: visible;
+  font-size: 1rem;
+  line-height: 1.38;
+}
+
+.post-article .post-header {
+  margin: 0 0 1.25rem;
+  padding: 0 0 .9rem;
+}
+
+.post-article .post-title {
+  margin: 0 0 .6rem;
+  font-size: 1.95rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.post-article .post-meta {
+  font-size: .88rem;
+  margin: .2rem 0 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 1.15em 0 .4em;
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+#citation + p, #citation + p + pre, #citation + p + pre + p,
+.post-content div[style*="--theorem-border"] > p:first-child,
+p:has(+ figure), p:has(+ .figure-row), p:has(+ mjx-container[display]) {
+  break-after: avoid;
+}
+
+.post-content div[style*="--theorem-border"] { box-decoration-break: clone; }
+
+/* Chromium clips list markers that fall in the page margin. */
+:where(.post-content) :where(ol, ul) { padding-inline-start: 1.7em; }
+p, ol, ul { margin-bottom: .7em; }
+p, li, pre { widows: 3; orphans: 3; }
+li { margin-bottom: .2em; }
+a { text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: .8em 0; padding-left: 1em; opacity: 1; }
+figure, .figure-row, table { margin: 1em auto; }
+figure, .figure-row, .theorem-box, tr, blockquote, .footnotes li,
+.post-content div[style*="--theorem-border"],
+.post-content mjx-container, .post-content pre:not(.highlight) {
+  break-inside: avoid;
+}
+
+article img {
+  display: block;
+  max-height: 150mm;
+  object-fit: contain;
+  margin: .6em auto;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+figure img { margin: 0 auto .4em; }
+figcaption { font-size: .91rem; }
+th, td { padding: .4em .5em; overflow-wrap: anywhere; }
+
+.post-content mjx-container[display="true"],
+.post-content mjx-container:has(mjx-mlabeledtr) {
+  overflow: visible;
+  margin: .85em 0 !important;
+}
+
+.post-content pre, .post-content pre code, .highlight {
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  tab-size: 4;
+}
+
+.post-content pre {
+  margin: .8rem 0;
+  padding: .8rem;
+  box-shadow: none;
+  box-decoration-break: clone;
+}
+
+/* A bracketed number gives a larger link target than a superscript. */
+.post-content sup[id^="fnref:"] {
+  vertical-align: baseline;
+  font-size: .95em;
+  margin-left: .18em;
+  white-space: nowrap;
+}
+
+.post-content a.footnote::before { content: "["; }
+.post-content a.footnote::after {
+  content: "]";
+  position: static;
+}
+
+.footnotes {
+  margin-top: 1em;
+  font-size: .95rem;
+  break-inside: avoid;
+}
+
+.footnotes > ol { padding-inline-start: 2.25em; }
+.footnotes > ol > li::marker {
+  content: "[" counter(list-item) "]  ";
+  color: var(--accent-primary);
+}
+
+.footnotes li { margin-bottom: .7em; }
+.footnotes p { text-align: left; }
+.footnotes .reversefootnote { padding: 0 .15em; }

@@ -20,7 +20,7 @@ tags: [optimization, machine-learning, learning-algorithms, training, code-imple
 
 ## Introduction
 
-This example implements [Gradient Centralization](https://arxiv.org/abs/2004.01461), a
+This example implements [Gradient Centralization](https://arxiv.org/abs/2004.01461)[^yong2020gradient], a
 new optimization technique for Deep Neural Networks by Yong et al., and demonstrates it
 on Laurence Moroney's [Horses or Humans
 Dataset](https://www.tensorflow.org/datasets/catalog/horses_or_humans). Gradient

@@ -92,7 +92,8 @@ plt.show()
     x_train shape: (50000, 32, 32, 3) - y_train shape: (50000, 100)
     x_test shape: (10000, 32, 32, 3) - y_test shape: (10000, 100)
 
-![Sample images from the CIFAR-100 training set](https://keras.io/img/examples/vision/swin_transformers/swin_transformers_6_1.png)
+<!-- Source: https://keras.io/img/examples/vision/swin_transformers/swin_transformers_6_1.png -->
+![Sample images from the CIFAR-100 training set](/assets/images/swin-cifar-100.png)
 
 ## Configure the hyperparameters
 

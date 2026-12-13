@@ -1,0 +1,31 @@
+<figure id="knapsack-inputs" class="knapsack-inputs" aria-labelledby="knapsack-caption">
+  <link rel="stylesheet" href="{{ '/assets/unit-profit-knapsack/inputs.css' | relative_url }}">
+  <div class="kn-controls" hidden>
+    <fieldset>
+      <legend>Target <i>h</i></legend>
+      {% assign targets = '1,2,4,8' | split: ',' %}
+      {% for target in targets %}
+      <label><input type="radio" name="knapsack-target" value="{{ target }}"{% if target == '4' %} checked{% endif %}><span>{{ target }}</span></label>
+      {% endfor %}
+    </fieldset>
+  </div>
+
+  {% assign inputs = '2,2,1,1,1,1,1,1,1,1,1,1,1,1;2,2,4,4,4,4,1,1,1,1,1,1,1,1;2,2,4,4,4,4,8,8,8,8,8,8,8,8' | split: ';' %}
+  {% assign optima = '2,4,8' | split: ',' %}
+  {% for input in inputs %}
+  {% assign sizes = input | split: ',' %}
+  <div class="kn-row">
+    <div class="kn-row-heading">
+      <span>Input <i>I</i><sub>{{ forloop.index }}</sub></span>
+      <span><b data-kn-count>{% if forloop.first %}0{% else %}4{% endif %}</b> packed · <b>{{ optima[forloop.index0] }}</b> fit offline</span>
+    </div>
+    <ol aria-label="Item sizes in arrival order">
+      {% for denominator in sizes %}
+      <li data-kn-denominator="{{ denominator }}"{% if denominator == '4' %} class="kn-packed"{% endif %}><span>{% case denominator %}{% when '2' %}½{% when '4' %}¼{% when '8' %}⅛{% else %}1{% endcase %}</span><span class="visually-hidden kn-choice">{% if denominator == '4' %} (packed){% endif %}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endfor %}
+  <figcaption id="knapsack-caption">Each row gives the sizes of fourteen items in arrival order. Outlined items are packed. <span aria-live="polite" data-kn-caption>With a target of four, we take the quarters on the second and third inputs. On the first input we wait for quarters that never arrive.</span></figcaption>
+  <script defer src="{{ '/assets/unit-profit-knapsack/inputs.js' | relative_url }}"></script>
+</figure>

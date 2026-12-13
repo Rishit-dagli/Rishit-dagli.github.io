@@ -1,7 +1,8 @@
 {% assign post_date = include.date | default: page.date %}
 {% assign post_title = include.title | default: page.title %}
 {% assign post_author = include.author | default: site.author | default: "Rishit Dagli" %}
-{% assign post_url = include.url | default: page.url | prepend: site.url %}
+{% assign journal = "rishit-dagli.github.io" %}
+{% assign post_url = include.url | default: page.url | prepend: journal | prepend: "https://" %}
 
 {% assign year = post_date | date: "%Y" %}
 {% assign month_name = post_date | date: "%B" %}
@@ -15,6 +16,11 @@
 {% assign author_first = post_author | remove: author_last | strip %}
 {% assign author_inverted = author_last %}
 {% if author_first != "" %}{% assign author_inverted = author_last | append: ", " | append: author_first %}{% endif %}
+{% if page.authors %}
+  {% assign post_author = page.authors | map: "name" | join: " and " %}
+  {% assign author_inverted = post_author %}
+{% endif %}
+{% assign citation_key = include.key | default: citation_key %}
 {% assign title_end = clean_title | slice: -1 %}
 {% assign title_period = "." %}
 {% if title_end == "?" or title_end == "!" or title_end == "." %}{% assign title_period = "" %}{% endif %}
@@ -30,7 +36,7 @@
 <pre tabindex="0"><code id="citationCode">@article{{ lb }}{{ citation_key }},
   title = {{ lb }}{{ clean_title }}{{ rb }},
   author = {{ lb }}{{ post_author }}{{ rb }},
-  journal = {rishit-dagli.github.io},
+  journal = {{ lb }}{{ journal }}{{ rb }},
   year = {{ lb }}{{ year }}{{ rb }},
   month = {{ lb }}{{ month_name }}{{ rb }},
   url = "{{ post_url }}"

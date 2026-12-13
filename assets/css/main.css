@@ -709,6 +709,34 @@ th {
   margin: 0 0.5rem;
 }
 
+.print-author, .print-link {
+  display: none;
+}
+
+.post-download {
+  white-space: nowrap;
+}
+
+.post-pdf {
+  display: inline-block;
+  padding: .2em .1em;
+  margin: -.2em -.1em;
+  text-decoration: none;
+}
+
+.post-pdf svg {
+  width: 1em;
+  height: 1em;
+  margin-right: .25em;
+  vertical-align: -.13em;
+}
+
+.post-pdf:hover,
+.post-pdf:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
 .post-categories a {
   color: var(--accent-primary);
   text-decoration: none;
@@ -873,6 +901,35 @@ a.tag:focus-visible {
   background-color: var(--interactive-bg);
   color: var(--interactive-text);
   font-weight: 600;
+}
+
+@media screen {
+  .post-title.long-title {
+    font-size: clamp(1.3rem, 7vw, 1.8rem);
+    text-wrap: balance;
+  }
+
+  .post-article .post-title.long-title {
+    font-size: clamp(1.45rem, 8.1vw, 2.2rem);
+  }
+}
+
+/* Keep a joint byline on its own line on narrow screens. */
+@media (max-width: 480px) {
+  .post .post-meta:has(.post-author) {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+
+  .post .post-author {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .post .post-meta > .meta-separator {
+    display: none;
+  }
 }
 
 /* Responsive design */

@@ -342,9 +342,9 @@ We can think of this as for degree $0$ we have functions on $Q$, $C^\infty(Q)$ a
 The function we have is linear in the direction of the fiber so it is $0$ in the zero section of the cotangent bundle and grows linearly in the direction of the fiber. Because of this, they are elements of the dual space of the cotangent fiber and thus are tangent vectors. Since $f\in C^\infty(T^\*Q)$ is linear on $T^*Q$ fibers, it defines a tangent vector at every point in $Q$. Thus, Hamiltonians of degree 1 are $\mathfrak{X}(Q)$, vector fields on $Q$. Like, $f = V^1 p_1 + \ldots + V^n p_n$ corresponds to the vector field $V = V^i \frac{\partial}{\partial q^i}$.
 
 <div style="padding: 0.75em; border: 1px solid var(--theorem-border); margin-bottom: 1em;">
-<b>(Proposition.)</b> There is a vector field $V$ on $Q$ which generates a flow on $Q$, it induces a diffeomorphism on $Q$. This means it also induces a diffeomorphism on $T^\*Q$. This induced diffeomorphism or symmetry is the Hamiltonian flow of the function determined by $V$.<br><br>
+<b>(Proposition.)</b> There is a vector field $V$ on $Q$ which generates a flow on $Q$, it induces a diffeomorphism on $Q$. This means it also induces a diffeomorphism on $T^{\ast}Q$. This induced diffeomorphism or symmetry is the Hamiltonian flow of the function determined by $V$.<br><br>
 
-Hamiltonian flow of $f_V = V^ip_i$ coincides with the flow on $T^\*Q$ induced by the flow of $V$ on $Q$.
+Hamiltonian flow of $f_V = V^ip_i$ coincides with the flow on $T^{\ast}Q$ induced by the flow of $V$ on $Q$.
 </div>
 
 #### Degree 2
@@ -572,7 +572,7 @@ So, $q(t) = \cos(\omega t) q(0) + \underbrace{\frac{1}{\sqrt{km}} \sin(\omega t)
 The Hamiltonian is a function on the phase space:
 
 $$
-H \in C^\infty(T^\*X) \supset \bigoplus_{k \geq 0} \Gamma\!\left(X, \underbrace{\operatorname{Sym}^k(T^\*X)}_{\text{polynomial functions } p \text{ of degree }k}\right).
+H \in C^\infty(T^{\ast}X) \supset \bigoplus_{k \geq 0} \Gamma\!\left(X, \underbrace{\operatorname{Sym}^k(T^{\ast}X)}_{\text{polynomial functions } p \text{ of degree }k}\right).
 $$
 
 Here we can simply change variables or perform a symplectomorphism to eliminate some variables, use $\tilde{q} = \sqrt{k}q$ and $\tilde{p} = \frac{1}{\sqrt{k}} p$, so $H = \frac{1}{2}m^{-1}(k\tilde{p})^2 + \frac{1}{2}\tilde{q}^2$.

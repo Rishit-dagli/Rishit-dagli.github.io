@@ -1,0 +1,11 @@
+{
+  "name": "low-rank-opinions-build",
+  "private": true,
+  "scripts": {
+    "build": "cd .. && node _tools/build.mjs"
+  },
+  "devDependencies": {
+    "mathjax": "3.2.2",
+    "playwright": "1.66.0"
+  }
+}
