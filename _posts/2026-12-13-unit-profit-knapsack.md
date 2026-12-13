@@ -18,11 +18,7 @@ This semester I took [CSC2421: Online and Other Myopic Algorithms](https://www.c
 
 ## AI Use
 
-I don't use LLMs to write any of my blog posts, I don't think its a bad idea at all to use them for writing but I just don't post those things. This post is an exception.
-
-We used AI tools during the project and got ideas from them. We reviewed all outputs ourselves. The final content reflects our own understanding and conclusions.
-
-I prepared this blog post myself and got some help from AI tools.
+See [here](#diary-of-interactions) for how AI was used.
 
 ## The Problem
 
@@ -221,6 +217,32 @@ C_n(A)\leq\frac{H_n}{\ln 2} \lt \log_2 n+1.45.
 $$
 
 Even when we know $n$, the best fraction of the optimum we can always pack in expectation is of order $1/\log(n+1)$. We still have a gap in the coefficient of $\log_2 n$ in the competitive ratio. Our lower bound gives $1/3$ and our algorithm gives $1$.
+
+## Diary of interactions (in short)
+{: #diary-of-interactions}
+
+### For multi-pass online bipartite matching
+
+- We asked LLMs to help us write a precise model of $k$-pass algorithms. We settled on a model in which only a bounded summary is carried between passes.
+- An LLM pointed out that unlimited memory between passes turns the question into the advice complexity of online matching. We checked this reduction ourselves and saw that the general question is open.
+- We moved to labels that the last pass uses as a ranking. With LLM agents we tested candidate rules by exhaustive search on small instances before trying to prove anything.
+- We asked separate agents to check each proof. The checks found gaps in wording, and while rereading the baseline we found a false identity in one step of a published proof.
+- In the history model, ChatGPT gave the counting rule and adversaries for two and three passes. It also proposed a finite LP characterization and later withdrew it. Claude guessed $2/3$ for three passes, which contradicts the guarantee of the counting rule. We checked the counting rule and the adversaries ourselves before using them.
+- We could not show that our four-pass rule was optimal and decided to change problems.
+{: style="padding-inline-start: 1.5em; break-inside: avoid;"}
+
+### For online unit-profit knapsack
+
+- We started with the lower bound using two halves, four quarters, eight eighths, and so on.
+- We asked an LLM if anyone had done this already. It found a good starting point in the proof of&nbsp;[[BFLN01]](#fn:bfln01).
+- We went back to their proof to see where knowing $n$ mattered. In their construction the number of items would tell us which block came last. That is why we put size-one items at the end of ours.
+- We wanted to check that the adversary never sees the coin tosses. We wrote down the expected count from each block first and then picked the bad input from those numbers.
+- For the algorithm the LLM suggested guessing how many items to pack.
+- We tried it with $\operatorname{OPT}$ equal to four. If we guess four, we might pass on a half that belongs in the optimum. If we guess two, at most one of the four is too big.
+- The same argument works if we round half of $\operatorname{OPT}$ down to a power of two. Picking the power of two at random gave $O(\log n)$.
+- We checked the example with 14 items again. When we guess eight and no eighths come, we get zero, since even the padding is too big.
+- For a smaller constant the LLM suggested allowing every target $h$ with weight $1/h$. Its first proof used a convexity inequality in the wrong direction. An independent check caught the error, and we replaced the step with a trapezoid bound.
+{: style="padding-inline-start: 1.5em; break-inside: avoid;"}
 
 {% include bibtex.html key="zhoudagli2026knapsack" %}
 
