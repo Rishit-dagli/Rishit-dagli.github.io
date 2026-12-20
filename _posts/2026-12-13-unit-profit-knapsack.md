@@ -11,6 +11,7 @@ authors:
     url: https://rishitdagli.com/
 slides: /assets/unit-profit-knapsack/slides.pdf
 excerpt: "We know fourteen items will arrive. The first two each fill half the knapsack. Should we take both, or wait for smaller items that might never arrive?"
+notice: "Human Understanding of AI Result"
 image: /assets/og/unit-profit-knapsack.png
 tags: [online-algorithms, randomized-algorithms]
 ---
@@ -18,6 +19,12 @@ tags: [online-algorithms, randomized-algorithms]
 This semester I took [CSC2421: Online and Other Myopic Algorithms](https://www.cs.toronto.edu/~bor/2421f26/) by [Allan Borodin](https://www.cs.toronto.edu/~bor/). He gave us a list of open problems in online algorithms that he found interesting and our assignment was to solve 2 such open problems. Thanks to Allan for explaining this problem to us.
 
 ## AI Use
+
+I don't use LLMs to write any of my blog posts, I don't think it's a bad idea at all to use them for writing but I just don't post those things. This post is an exception.
+
+We used AI tools during the project and got ideas from them. We reviewed all outputs ourselves. The final content reflects our own understanding and conclusions.
+
+I prepared this blog post myself and got some help from AI tools.
 
 See [here](#diary-of-interactions) for how AI was used.
 

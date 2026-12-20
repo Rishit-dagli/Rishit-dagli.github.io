@@ -460,6 +460,33 @@ main {
   margin-bottom: 1rem;
 }
 
+.post-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: -0.35rem 0 0.75rem;
+  padding: 0.18rem 0.6rem;
+  border: 1px solid #d9c29c;
+  border-radius: 3px;
+  background-color: #fbf6ec;
+  color: #6b4c1c;
+  font-family: var(--header-font);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.post-notice svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+[data-theme="dark"] .post-notice {
+  border-color: #5c4928;
+  background-color: #241e14;
+  color: #e3c28a;
+}
+
 .post-excerpt {
   color: var(--text-secondary);
   line-height: 1.7;
