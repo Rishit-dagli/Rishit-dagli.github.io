@@ -27,13 +27,6 @@ layout: default
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
         {{ page.date | date: date_format }}
       </time>
-      {%- if page.modified_date -%}
-        <span class="meta-separator">•</span>
-        {%- assign mdate = page.modified_date | date_to_xmlschema -%}
-        <time class="dt-modified" datetime="{{ mdate }}" itemprop="dateModified">
-          Updated: {{ mdate | date: date_format }}
-        </time>
-      {%- endif -%}
       {%- include post-pdf.html post=page -%}
       <span class="print-link">
         <span class="meta-separator" aria-hidden="true">•</span>
