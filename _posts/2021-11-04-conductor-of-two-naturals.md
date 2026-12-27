@@ -3,7 +3,7 @@ title: "What Is the Largest Integer Not of the Form mb+nc?"
 date: 2021-11-04
 redirect_from:
   - /2021/11/04/conductor-of-two-naturals.html
-excerpt: "What's the largest number that absolutely refuses to be written as mb+nc?"
+excerpt: "An interesting lemma from the two-coin Frobenius formula and how it helps solve an interesting problem that motivated it."
 image: /assets/og/conductor-of-two-naturals.png
 tags: [number-theory]
 ---

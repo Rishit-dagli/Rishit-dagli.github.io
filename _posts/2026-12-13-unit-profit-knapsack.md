@@ -10,7 +10,7 @@ authors:
   - name: Rishit Dagli
     url: https://rishitdagli.com/
 slides: /assets/unit-profit-knapsack/slides.pdf
-excerpt: "We know fourteen items will arrive. The first two each fill half the knapsack. Should we take both, or wait for smaller items that might never arrive?"
+excerpt: "The first two of fourteen items each fill half the knapsack. Do we take both or wait for smaller items that might never arrive?"
 notice: "Human Understanding of AI Result"
 image: /assets/og/unit-profit-knapsack.png
 tags: [online-algorithms, randomized-algorithms]
